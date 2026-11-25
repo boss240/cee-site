@@ -34,11 +34,11 @@ export async function TelegramChannelCard({ locale }: { locale: string }) {
   const c = s.config;
   return (
     <section className="rounded-lg border p-4" aria-labelledby="tg-channel-title">
-      <h2 id="tg-channel-title" className="font-semibold">{t.title}</h2>
+      <h2 id="tg-channel-title" className="text-lg font-semibold">{t.title}</h2>
       <p role="status" className="mt-2 text-sm">{c.state === "ready" ? t.ready : t.states[c.state]}</p>
       {!s.tableReady && <p className="mt-2 text-sm">{t.table}</p>}
       <dl className="mt-3 grid gap-3 text-sm sm:grid-cols-2">
-        <div><dt className="text-[var(--color-fg-muted)]">{t.channel}</dt><dd className="mt-1 font-semibold">{c.channelUrl ? <a href={c.channelUrl} target="_blank" rel="noreferrer" className="underline">{c.chatId}</a> : c.chatId ?? t.none}</dd></div>
+        <div><dt className="text-[var(--color-fg-muted)]">{t.channel}</dt><dd className="mt-1 font-semibold">{c.chatId?.startsWith("@") ? <a href={`https://t.me/${c.chatId.slice(1)}`} target="_blank" rel="noreferrer" className="underline">{c.chatId}</a> : c.chatId ?? t.none}</dd></div>
         <div><dt className="text-[var(--color-fg-muted)]">{t.auto}</dt><dd className="mt-1 font-semibold">{c.autopublish ? t.on : t.off}</dd></div>
         <div><dt className="text-[var(--color-fg-muted)]">{t.sent}</dt><dd className="mt-1 font-semibold">{s.sent}{s.problems ? ` · ${t.problems}: ${s.problems}` : ""}</dd></div>
         <div><dt className="text-[var(--color-fg-muted)]">{t.last}</dt><dd className="mt-1 font-semibold">{s.lastSentAt ? s.lastSentAt.slice(0, 16).replace("T", " ") : t.none}</dd></div>
