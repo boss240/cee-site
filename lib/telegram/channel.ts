@@ -16,7 +16,7 @@ import { ceeChannelChatId, ceeTelegramUrl } from "@/lib/telegram";
  */
 
 export type ChannelKind = "post" | "digest";
-export type ChannelState = "ready" | "no_channel" | "no_token" | "conflict";
+export type ChannelState = "ready" | "no_channel" | "no_token" | "conflict" | "preview_needs_test_channel";
 export type ChannelConfig = { state: ChannelState; chatId: string | null; channelUrl: string | null; autopublish: boolean };
 
 const norm = (v: string) => v.trim().toLowerCase();
@@ -26,6 +26,12 @@ export function channelConfig(env: NodeJS.ProcessEnv = process.env): ChannelConf
   const channelUrl = ceeTelegramUrl(env.NEXT_PUBLIC_TELEGRAM_CHANNEL_URL);
   const autopublish = env.CEE_TELEGRAM_AUTOPUBLISH === "true";
   if (!chatId) return { state: "no_channel", chatId, channelUrl, autopublish };
+  // Тестові збірки ніколи не пишуть у публічний канал сайту: лише в явно заданий TELEGRAM_CHANNEL_ID,
+  // і цей канал не може збігатися з публічним (посилання з тестової збірки закриті паролем Vercel).
+  if (env.VERCEL_ENV === "preview") {
+    const publicChat = channelUrl ? "@" + channelUrl.slice(channelUrl.lastIndexOf("/") + 1) : "";
+    if (!env.TELEGRAM_CHANNEL_ID?.trim() || norm(chatId) === norm(publicChat)) return { state: "preview_needs_test_channel", chatId, channelUrl, autopublish };
+  }
   const leadChats = (env.TELEGRAM_CHAT_ID ?? "").split(",").map(norm).filter(Boolean);
   if (leadChats.includes(norm(chatId))) return { state: "conflict", chatId, channelUrl, autopublish };
   if (!env.TELEGRAM_CHANNEL_BOT_TOKEN?.trim()) return { state: "no_token", chatId, channelUrl, autopublish };

@@ -37,3 +37,14 @@ test('lead notifications never go to the public channel',async()=>{
   const r=await m.sendTelegram('lead');
   a.deepEqual(sent,['private']);a.equal(r.total,1);
 });
+
+test('preview builds never post to the public channel',()=>{
+  const base={NEXT_PUBLIC_TELEGRAM_CHANNEL_URL:CH,TELEGRAM_CHANNEL_BOT_TOKEN:'x',VERCEL_ENV:'preview'};
+  a.equal(channel(base).channelConfig(base).state,'preview_needs_test_channel');
+  const same={...base,TELEGRAM_CHANNEL_ID:'@CEE_energy'};
+  a.equal(channel(same).channelConfig(same).state,'preview_needs_test_channel');
+  const test_={...base,TELEGRAM_CHANNEL_ID:'@cee_energy_test'};
+  const c=channel(test_).channelConfig(test_);a.equal(c.state,'ready');a.equal(c.chatId,'@cee_energy_test');
+  const prod={NEXT_PUBLIC_TELEGRAM_CHANNEL_URL:CH,TELEGRAM_CHANNEL_BOT_TOKEN:'x',VERCEL_ENV:'production'};
+  a.equal(channel(prod).channelConfig(prod).state,'ready');
+});
