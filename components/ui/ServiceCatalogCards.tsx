@@ -75,7 +75,7 @@ export function ServiceCatalogCards({ products, descriptions }: Props) {
 
   return <>
     <ul className="mt-10 grid gap-5 lg:grid-cols-2">
-      {products.map((product, index) => <li key={serviceIds[index]}>
+      {products.map((product, index) => <li key={serviceIds[index]} id={`service-${serviceIds[index]}`} className="scroll-mt-28">
         <article className="flex h-full flex-col rounded-xl border border-[var(--color-line)] bg-[var(--color-bg)] p-6">
           <div className="flex items-baseline justify-between gap-4">
             <h3 className="font-semibold text-[var(--color-fg)]">{product.name}</h3>
@@ -114,6 +114,15 @@ export function ServiceCatalogCards({ products, descriptions }: Props) {
         <div className="p-5 sm:p-8">
           <h2 id="service-dialog-title" ref={heading} tabIndex={-1} className="text-2xl">{products[active].name}</h2>
           {serviceSections.map(section => <section key={section} className="mt-5"><h3 className="text-lg">{home(`competencyDialogLabels.${section}`)}</h3><p className="mt-2 text-[var(--color-fg-muted)]">{descriptions[active][section]}</p></section>)}
+          {descriptions[active].related && <section className="mt-6">
+            <h3 className="text-lg">{t("relatedLabel")}</h3>
+            <ul className="mt-3 space-y-4">{descriptions[active].related.map(item => <li key={item.label}>
+              {item.serviceId
+                ? <a href={`?service=${item.serviceId}#service-${item.serviceId}`} className="inline-block min-h-11 py-2 font-semibold text-[var(--color-brand-text)] underline underline-offset-4">{item.label}</a>
+                : <Link href="/contacts" className="inline-block min-h-11 py-2 font-semibold text-[var(--color-brand-text)] underline underline-offset-4">{item.label}</Link>}
+              <p className="text-sm text-[var(--color-fg-muted)]">{item.text}</p>
+            </li>)}</ul>
+          </section>}
           <Link href={`/contacts?topic=service-${serviceIds[active]}`} className="mt-6 inline-block min-h-11 rounded-lg bg-[var(--color-brand)] px-5 py-3 font-semibold text-white">{home("ctaPrimary")}</Link>
         </div>
       </>}

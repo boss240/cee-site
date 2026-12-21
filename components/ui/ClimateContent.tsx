@@ -33,6 +33,7 @@ export async function ClimateContent({ variant }: { variant: "home" | "community
             {variant === "community" && <h3>{t("developmentTitle")}</h3>}
             <p className="mt-3 text-[var(--color-fg-muted)]">{t("development")}</p>
             <p className="mt-3 text-sm text-[var(--color-fg-muted)]">{t(variant === "community" ? "financing" : "clarification")}</p>
+            {variant === "community" && <Link href="/services?service=climate-adaptation#service-climate-adaptation" className="mt-3 inline-block min-h-11 py-2 font-semibold text-[var(--color-brand-text)] underline underline-offset-4">{t("serviceLink")}</Link>}
           </div>
         )}
         {variant !== "about" && (

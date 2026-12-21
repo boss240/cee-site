@@ -1,7 +1,9 @@
 /** Explanatory copy only: no prices, guarantees or implied regulated qualifications. */
-export const serviceIds = ["survey", "concept", "technical-specification", "investment-preparation", "procurement-support", "monitoring"] as const;
+export const serviceIds = ["survey", "concept", "technical-specification", "investment-preparation", "procurement-support", "monitoring", "climate-adaptation"] as const;
 export const serviceSections = ["why", "data", "result", "limits", "next"] as const;
-export type ServiceDescription = Record<typeof serviceSections[number], string>;
+export type ServiceDescription = Record<typeof serviceSections[number], string> & {
+  related?: { serviceId?: typeof serviceIds[number]; label: string; text: string }[];
+};
 
 const descriptions: Record<"uk" | "en", ServiceDescription[]> = {
   uk: [
@@ -47,6 +49,39 @@ const descriptions: Record<"uk" | "en", ServiceDescription[]> = {
       limits: "Достовірність висновків залежить від якості й порівнюваності даних. Моніторинг не є гарантією економії та не замінює обов’язкових перевірок безпеки чи спеціального технічного нагляду.",
       next: "Розкажіть, що вже впроваджено та які дані доступні. Погодимо період спостереження, базу порівняння й формат результату.",
     },
+    {
+      "why": "Для громад, органів місцевого самоврядування та комунальних підприємств: оцінка ризиків і вразливості до зміни клімату (ОРВЗК), адаптаційна частина Плану дій зі сталого енергетичного розвитку та клімату (ПДСЕРК) і моніторинг заходів допомагають визначити пріоритети та відповідальних.",
+      "data": "Потрібні наявний ПДСЕРК, кліматичні та просторові дані, відомості про небезпечні погодні явища, населення, вразливі групи й критичну інфраструктуру, стан водних та енергетичних систем. Разом фіксуємо джерела, прогалини й припущення.",
+      "result": "Реєстр кліматичних ризиків і вразливостей; карти ризиків за наявності достатніх даних; адаптаційна частина ПДСЕРК; пріоритетний план заходів із відповідальними, строками та ресурсними потребами; показники моніторингу з базовими значеннями, джерелами даних і періодичністю перегляду.",
+      "limits": "Масштаб оцінки та деталізація карт залежать від якості й доступності даних. Обсяг робіт, залучення профільних фахівців і порядок погодження визначаємо з громадою. Матеріали не замінюють проєктування чи необхідних погоджень і не гарантують фінансування або усунення всіх кліматичних ризиків.",
+      "next": "Надішліть назву громади, наявний ПДСЕРК та опис основних кліматичних проблем. Погодимо межі оцінки, потрібні дані та результати першого етапу. Для реалізації заходів використовуємо пов’язані послуги нижче — без дублювання окремих напрямів.",
+      "related": [
+        {
+          "serviceId": "concept",
+          "label": "ТЕО та порівняння варіантів",
+          "text": "Концепція / передТЕО: оцінка варіантів адаптаційних заходів; глибину ТЕО погоджуємо окремо."
+        },
+        {
+          "serviceId": "investment-preparation",
+          "label": "Грантова підготовка",
+          "text": "Інвестиційна підготовка: структурування матеріалів під вимоги обраної програми без гарантії гранту."
+        },
+        {
+          "serviceId": "survey",
+          "label": "Водоаудит",
+          "text": "Обстеження водних систем: вихідні дані про споживання, втрати та вразливі ділянки; склад аудиту погоджуємо."
+        },
+        {
+          "serviceId": "monitoring",
+          "label": "Дашборди",
+          "text": "Моніторинг і перевірка: відображення погоджених показників та виконання адаптаційних заходів."
+        },
+        {
+          "label": "Узгодити навчання команди",
+          "text": "Навчання відповідальних працівників роботі з даними, планом заходів і показниками; формат та обсяг узгоджуємо через наявну сторінку контактів."
+        }
+      ]
+    },
   ],
   en: [
     {
@@ -90,6 +125,39 @@ const descriptions: Record<"uk" | "en", ServiceDescription[]> = {
       result: "A comparison of actual and baseline indicators, explanations of deviations and suggestions for further checks or adjustments.",
       limits: "Conclusions depend on data quality and comparability. Monitoring does not guarantee savings or replace mandatory safety checks or specialist technical supervision.",
       next: "Tell us what has been implemented and what data is available. We will agree the observation period, comparison baseline and result format.",
+    },
+    {
+      "why": "For communities, local governments and municipal utilities: climate risk and vulnerability assessment, the adaptation component of a Sustainable Energy and Climate Action Plan (SECAP), and monitoring help establish priorities and responsibilities.",
+      "data": "Inputs include the existing SECAP, climate and spatial data, records of extreme weather, information on the population, vulnerable groups and critical infrastructure, and the condition of water and energy systems. Together, we document sources, gaps and assumptions.",
+      "result": "A climate risk and vulnerability register; risk maps where sufficient data is available; the SECAP adaptation component; a prioritised action plan with owners, timelines and resource needs; and monitoring indicators with baselines, data sources and review intervals.",
+      "limits": "Assessment scope and map detail depend on data quality and availability. The scope, specialist involvement and approval process are agreed with the community. Outputs do not replace design or required approvals and do not guarantee funding or elimination of all climate risks.",
+      "next": "Send the community name, any existing SECAP and the main climate challenges. We will agree the assessment boundaries, data needs and first-stage outputs. Implementation uses the related services below rather than duplicating service areas.",
+      "related": [
+        {
+          "serviceId": "concept",
+          "label": "Feasibility assessment and option comparison",
+          "text": "Concept / pre-feasibility: compare adaptation options; the depth of a feasibility study is agreed separately."
+        },
+        {
+          "serviceId": "investment-preparation",
+          "label": "Grant preparation",
+          "text": "Investment preparation: structure materials for the selected programme’s requirements, without a grant guarantee."
+        },
+        {
+          "serviceId": "survey",
+          "label": "Water audit",
+          "text": "Water-system surveys: establish consumption, losses and vulnerable points; the audit scope is agreed."
+        },
+        {
+          "serviceId": "monitoring",
+          "label": "Dashboards",
+          "text": "Monitoring and verification: display agreed indicators and progress on adaptation measures."
+        },
+        {
+          "label": "Arrange team training",
+          "text": "Training responsible staff to use the data, action plan and indicators; agree the format and scope through our existing contact page."
+        }
+      ]
     },
   ],
 };

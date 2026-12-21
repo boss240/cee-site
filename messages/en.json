@@ -716,8 +716,8 @@
       }
     ],
     "productsLabel": "What the work consists of",
-    "productsTitle": "Six shared services",
-    "productsText": "These services apply across all four fields. Detailed outputs depend on site condition, data quality and the agreed task.",
+    "productsTitle": "Seven shared services",
+    "productsText": "Shared services apply across the four engineering fields; we also offer community climate adaptation. Detailed outputs depend on site condition, data quality and the agreed task.",
     "resultLabel": "What this stage produces",
     "priceNote": "Cost and timelines are set by scope after an initial conversation. There is no standard price list: scope depends on the state of the site, the data available and how deep we go.",
     "products": [
@@ -774,6 +774,15 @@
           "Reports and deviations",
           "Follow-up measures"
         ]
+      },
+      {
+        "name": "Community climate resilience and adaptation to climate change",
+        "task": "We help communities assess climate risks and vulnerability and identify priority adaptation measures. We develop or update the adaptation component of the Sustainable Energy and Climate Action Plan (SECAP) and a monitoring system so the community can track implementation and results.",
+        "results": [
+          "Climate risk and vulnerability assessment",
+          "SECAP adaptation component",
+          "Monitoring adaptation measures"
+        ]
       }
     ],
     "digitalLabel": "Digital circuit · online",
@@ -803,7 +812,8 @@
     ],
     "digitalFooter": "The digital circuit is what makes the promise \"we close with a result\" verifiable. It is from its data that we confirm the effect after implementation.",
     "ctaTitle": "Where should you start?",
-    "ctaText": "Describe the engineering task and available evidence so we can identify the preparation stage you need."
+    "ctaText": "Describe the engineering task and available evidence so we can identify the preparation stage you need.",
+    "relatedLabel": "Related services for implementing measures"
   },
   "Placeholder": {
     "business": {
@@ -2892,8 +2902,8 @@
       "intro": "We consider electricity, heat, water supply and wastewater services as interconnected systems. Solutions for individual facilities need to take account of community needs, infrastructure condition and the practical requirements of implementation.",
       "cta": "Discuss your community’s needs",
       "helper": "Describe the facility or system, the main problem and the baseline information available.",
-      "developmentTitle": "Development direction: climate considerations",
-      "development": "The energy hub development concept envisages consideration of climate risks, assessment of opportunities to reduce emissions, and preparation of pilot solutions together with the community and specialist partners.",
+      "developmentTitle": "Community climate resilience and adaptation to climate change",
+      "development": "We help communities assess climate risks and vulnerability and identify priority adaptation measures. We develop or update the adaptation component of the Sustainable Energy and Climate Action Plan (SECAP) and a monitoring system so the community can track implementation and results.",
       "financing": "Project preparation and support in seeking funding do not guarantee a grant or investment.",
       "items": [
         {
@@ -2912,7 +2922,8 @@
           "title": "Roles and responsibilities",
           "text": "CEE provides analytical and technical support within an agreed scope. The client sets priorities and allocates resources; specialist work is performed by appropriately qualified professionals. The scope of work and team are agreed for each project."
         }
-      ]
+      ],
+      "serviceLink": "Explore the climate service and its outputs"
     },
     "about": {
       "title": "Energy hub concept for the Ladyzhyn community",
